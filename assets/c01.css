@@ -539,3 +539,5 @@ a.pill,button.pill,.golinks a,.clist .v a,.lab a,.facts dd a,.hero .enter,.sugg 
 .card .th img{transition:transform .7s var(--ease)!important;will-change:transform}
 .pager .t,.arow>button .t{transition:transform .4s var(--ease)!important}
 @media (prefers-reduced-motion:reduce){a,button,.card,.card .th img,.pager .t,.arow>button .t{transition:none!important}}
+/* caret while typing the first line */
+.hero .l1 .caret.c1{width:.06em;height:.9em;margin:0 0 -.08em .06em;vertical-align:baseline;animation:none}

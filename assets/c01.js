@@ -86,22 +86,29 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
   });
 });
 
-/* cover: type "Yumin?" once, then let the suggestions drop in; Enter on the cover jumps to the work */
+/* cover: type the whole line "Oh, you mean" → "Yumin?" quickly, then let the slogan row drop in; Enter jumps to the projects */
 (function () {
-  var hero = document.querySelector('.hero'), tx = hero && hero.querySelector('.tx');
-  if (!tx) return;
-  var full = tx.textContent;
+  var hero = document.querySelector('.hero'); if (!hero) return;
+  var l1 = hero.querySelector('.l1'), tx = hero.querySelector('.tx'), caret = hero.querySelector('.caret');
+  if (!l1 || !tx || !caret) return;
+  var a = l1.textContent, b = tx.textContent;
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    hero.classList.add('typing'); tx.textContent = '';
-    var i = 0;
-    (function step() {
-      tx.textContent = full.slice(0, ++i);
-      if (i < full.length) setTimeout(step, 110 + Math.random() * 90);
-      else setTimeout(function () {
-        hero.classList.remove('typing');
-        [].slice.call(hero.querySelectorAll('.sugg li')).forEach(function (li, k) { li.style.transitionDelay = (k * 90) + 'ms'; });
-      }, 260);
+    hero.classList.add('typing');
+    l1.textContent = ''; tx.textContent = '';
+    var c1 = caret.cloneNode(); c1.classList.add('c1'); l1.appendChild(c1); caret.style.visibility = 'hidden';
+    var i = 0, j = 0;
+    var t1 = document.createTextNode(''); l1.insertBefore(t1, c1);
+    function next(fn, base) { setTimeout(fn, base + Math.random() * base * 0.6); }
+    (function typeA() {
+      t1.data = a.slice(0, ++i);
+      if (i < a.length) next(typeA, a[i - 1] === ' ' ? 70 : 38);
+      else setTimeout(function () { c1.remove(); caret.style.visibility = ''; typeB(); }, 160);
     })();
+    function typeB() {
+      tx.textContent = b.slice(0, ++j);
+      if (j < b.length) next(typeB, 55);
+      else setTimeout(function () { hero.classList.remove('typing'); }, 180);
+    }
   }
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' || e.target !== document.body) return;
