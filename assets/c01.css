@@ -514,3 +514,14 @@ a.pill:hover,button.pill:hover{color:inherit!important;box-shadow:inset 0 -1.5px
 .arow>button .t{display:inline-block;transition:transform .25s ease;transform-origin:left center}
 .arow>button:hover .t{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){a,button,.card .th img,.pager .t{transition:none!important}}
+/* case: (01)–(03) are now full sentences */
+.mm .v{font-weight:400;font-size:clamp(17px,1.3vw,22px);line-height:1.6;letter-spacing:-.005em;max-width:34em;text-wrap:pretty}
+/* case: mean / make as full-width rows so each point reads on one line */
+.mm{grid-template-columns:minmax(0,1fr);row-gap:48px}
+.mm .mean,.mm .make{grid-column:1;margin-top:0;display:grid;grid-template-columns:minmax(0,19.6fr) minmax(0,78.4fr);column-gap:24px;row-gap:16px;align-items:baseline}
+.mm .mean>p.pill,.mm .make>p.pill{grid-column:1;grid-row:1}
+.mm .it{grid-column:2;display:grid;grid-template-columns:7.5em minmax(0,1fr);column-gap:16px;align-items:baseline}
+.mm .it .k{margin:0}
+.mm .v{max-width:none;font-size:clamp(15px,1.15vw,19px);line-height:1.5}
+@media (min-width:1280px){.mm .v{white-space:nowrap}}
+@media (max-width:820px){.mm .mean,.mm .make{grid-template-columns:minmax(0,1fr)}.mm .it{grid-column:1;grid-template-columns:minmax(0,1fr);row-gap:4px}}
