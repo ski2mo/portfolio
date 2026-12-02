@@ -372,3 +372,8 @@ a.pill:hover,button.pill:hover{border:0;color:var(--pink);box-shadow:inset 0 -1.
 }
 .g5 .mh{font-size:clamp(18px,1.45vw,28px)}
 @media (max-width:820px){.about .ab h3{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.bars .n{font-size:12px;overflow-wrap:anywhere}}
+/* cover v7.1: lighter, smaller "YUMIN?" */
+.hero .l1{font-weight:400;font-size:clamp(22px,2.6vw,48px);letter-spacing:-.02em;margin-bottom:.35em}
+.hero .l2{font-weight:500;font-size:clamp(64px,10.5vw,200px);letter-spacing:-.045em;line-height:.9;margin-left:-.03em}
+.hero .caret{width:.045em;height:.78em;margin-bottom:.06em;margin-left:.06em}
+@media (max-width:820px){.hero .l2{font-size:clamp(56px,17vw,120px)}}
