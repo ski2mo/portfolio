@@ -484,3 +484,33 @@ a:not(.card):not(.nx):not(.ast),button{transition:color .2s ease,background-colo
 .card .th{transition:box-shadow .3s ease}
 .card:hover .th{box-shadow:0 0 0 2px var(--pink)}
 .sk+.sk{border-top:0}.sk{padding:18px 0}
+
+/* v11: hover = gentle grow, no pink lines; About/Contact links without underline */
+a.pill,button.pill,.golinks a,.clist .v a,.lab a,.facts dd a{display:inline-block;transform-origin:left center;transition:transform .25s cubic-bezier(.2,.7,.1,1)}
+a.pill:hover,button.pill:hover{color:inherit!important;box-shadow:inset 0 -1.5px 0 currentColor!important;transform:scale(1.08)}
+.hd nav a.pill[aria-current]:hover,.filt button[aria-pressed="true"]:hover{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
+.about .golinks a.pill,.about .golinks a.pill:hover,.golinks a.pill,.golinks a.pill:hover{box-shadow:none!important}
+.golinks a:hover{transform:scale(1.08)}
+.clist .v a{text-decoration:none!important}
+.clist .v a:hover{color:inherit!important;transform:scale(1.04)}
+.lab a:not(.pill):hover{color:inherit;transform:scale(1.05)}
+.facts dd a:hover{color:inherit;transform:scale(1.05)}
+.card:hover .th{box-shadow:none}
+.card:hover .cap .t{color:inherit}
+.card .th img{transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.card:hover .th img{transform:scale(1.06)}
+.pager .nx:hover .t{color:inherit}
+.pager .t{transition:transform .3s cubic-bezier(.2,.7,.1,1);transform-origin:left center}
+.pager .nx:hover .t{transform:scale(1.04)}
+.ft .ast:hover{color:inherit;transform:scale(1.08)}
+.ft .ast{transition:transform .3s cubic-bezier(.2,.7,.1,1);transform-origin:left bottom}
+.hero .enter:hover{color:inherit;transform:scale(1.06)}
+.hero .enter{transition:transform .25s cubic-bezier(.2,.7,.1,1);transform-origin:left center}
+.sugg li.sel a:hover{background:var(--ink)}
+.sugg li.sel a{transition:transform .25s cubic-bezier(.2,.7,.1,1);transform-origin:left center}
+.sugg li.sel a:hover{transform:scale(1.03)}
+.sugg li.sel a:hover .k{color:var(--pink)}
+.arow>button:hover .t{color:inherit}
+.arow>button .t{display:inline-block;transition:transform .25s ease;transform-origin:left center}
+.arow>button:hover .t{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){a,button,.card .th img,.pager .t{transition:none!important}}
