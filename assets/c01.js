@@ -92,9 +92,12 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
   var l1 = hero.querySelector('.l1'), tx = hero.querySelector('.tx'), caret = hero.querySelector('.caret');
   if (!l1 || !tx || !caret) return;
   var a = l1.textContent, b = tx.textContent;
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    hero.classList.add('typing');
-    l1.textContent = ''; tx.textContent = '';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { hero.classList.remove('typing', 'pre'); } else {
+    var rows = [].slice.call(hero.querySelectorAll('.sugg li'));
+    rows.forEach(function (r) { r.style.transition = 'none'; });
+    hero.classList.add('typing'); void hero.offsetWidth;
+    rows.forEach(function (r) { r.style.transition = ''; });
+    l1.textContent = ''; tx.textContent = ''; hero.classList.remove('pre');
     var c1 = caret.cloneNode(); c1.classList.add('c1'); l1.appendChild(c1); caret.style.visibility = 'hidden';
     var i = 0, j = 0;
     var t1 = document.createTextNode(''); l1.insertBefore(t1, c1);
@@ -107,7 +110,7 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     function typeB() {
       tx.textContent = b.slice(0, ++j);
       if (j < b.length) next(typeB, 55);
-      else setTimeout(function () { hero.classList.remove('typing'); }, 180);
+      else setTimeout(function () { hero.classList.add('posting'); setTimeout(function () { hero.classList.remove('posting'); hero.classList.remove('typing'); }, 650); }, 200);
     }
   }
   document.addEventListener('keydown', function (e) {

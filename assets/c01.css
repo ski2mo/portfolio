@@ -541,3 +541,12 @@ a.pill,button.pill,.golinks a,.clist .v a,.lab a,.facts dd a,.hero .enter,.sugg 
 @media (prefers-reduced-motion:reduce){a,button,.card,.card .th img,.pager .t,.arow>button .t{transition:none!important}}
 /* caret while typing the first line */
 .hero .l1 .caret.c1{width:.06em;height:.9em;margin:0 0 -.08em .06em;vertical-align:baseline;animation:none}
+/* cover: the slogan row arrives like a newly posted comment (dots, then it pops in) */
+.hero .sugg{position:relative}
+.hero .sugg li{transition:opacity .35s ease,transform .6s cubic-bezier(.18,1.35,.4,1)!important;transform-origin:left bottom}
+.hero.typing .sugg li{opacity:0;transform:translateY(16px) scale(.96)}
+.hero .sugg::before{content:"";position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:5px;height:48px;padding:0 14px;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.hero.posting .sugg::before{content:"● ● ●";opacity:1;font-size:8px;letter-spacing:3px;color:var(--mute);animation:dots .9s ease-in-out infinite}
+@keyframes dots{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero.posting .sugg::before{animation:none}}
+.hero.pre .l1,.hero.pre .l2{visibility:hidden}
