@@ -377,3 +377,24 @@ a.pill:hover,button.pill:hover{border:0;color:var(--pink);box-shadow:inset 0 -1.
 .hero .l2{font-weight:500;font-size:clamp(64px,10.5vw,200px);letter-spacing:-.045em;line-height:.9;margin-left:-.03em}
 .hero .caret{width:.045em;height:.78em;margin-bottom:.06em;margin-left:.06em}
 @media (max-width:820px){.hero .l2{font-size:clamp(56px,17vw,120px)}}
+
+/* cover v8: diagonal composition — small query top-left, typed answer mid-right, dropdown hangs under it */
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto auto 1fr auto;column-gap:24px;min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);padding:clamp(24px,3vw,48px) var(--pad) 32px;justify-content:initial;gap:0 24px}
+.hero h1{display:contents}
+.hero .l1{grid-column:1/7;grid-row:1;align-self:start;margin:0;font-weight:400;font-size:clamp(20px,2.2vw,40px);letter-spacing:-.02em;line-height:1}
+.hero .qbox{grid-column:5/13;grid-row:3;align-self:end}
+.hero .l2{display:flex;align-items:flex-end;margin:0;font-weight:500;font-size:clamp(64px,10.5vw,200px);letter-spacing:-.045em;line-height:.9;margin-left:-.04em}
+.hero .sugg{grid-column:5/10;grid-row:4;margin:clamp(14px,1.6vw,28px) 0 0;width:auto}
+.hero .sugg li{opacity:1;transform:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.1,1)}
+.hero.typing .sugg li{opacity:0;transform:translateY(-6px)}
+.hero .meta{grid-column:10/13;grid-row:1;justify-self:end;align-self:start;margin:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-transform:uppercase;font-size:clamp(12px,.85vw,15px);color:var(--mute)}
+.hero .enter{grid-column:1/5;grid-row:6;align-self:end;display:inline-flex;align-items:center;gap:12px;font-size:clamp(13px,.95vw,16px);text-transform:uppercase;width:max-content;transition:color .25s ease}
+.hero .enter .kb{display:inline-grid;place-items:center;width:2em;height:2em;border:1.5px solid currentColor;font-size:1em}
+.hero .enter:hover{color:var(--pink)}
+@media (max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 48px auto auto 1fr auto;min-height:auto;padding:40px var(--pad) 32px}
+  .hero .l1,.hero .qbox,.hero .sugg,.hero .meta,.hero .enter{grid-column:1}
+  .hero .meta{display:none}
+  .hero .enter{margin-top:48px}
+}
+.hero .enter{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;align-self:end}.hero .enter .kb{flex:none}

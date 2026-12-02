@@ -85,3 +85,27 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fb); else fb();
   });
 });
+
+/* cover: type "Yumin?" once, then let the suggestions drop in; Enter on the cover jumps to the work */
+(function () {
+  var hero = document.querySelector('.hero'), tx = hero && hero.querySelector('.tx');
+  if (!tx) return;
+  var full = tx.textContent;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hero.classList.add('typing'); tx.textContent = '';
+    var i = 0;
+    (function step() {
+      tx.textContent = full.slice(0, ++i);
+      if (i < full.length) setTimeout(step, 110 + Math.random() * 90);
+      else setTimeout(function () {
+        hero.classList.remove('typing');
+        [].slice.call(hero.querySelectorAll('.sugg li')).forEach(function (li, k) { li.style.transitionDelay = (k * 90) + 'ms'; });
+      }, 260);
+    })();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.target !== document.body) return;
+    var r = hero.getBoundingClientRect(); if (r.bottom < 80) return;
+    var w = document.getElementById('work'); if (w) w.scrollIntoView({ behavior: 'smooth' });
+  });
+})();
