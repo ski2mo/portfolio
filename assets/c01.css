@@ -398,3 +398,12 @@ a.pill:hover,button.pill:hover{border:0;color:var(--pink);box-shadow:inset 0 -1.
   .hero .enter{margin-top:48px}
 }
 .hero .enter{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;align-self:end}.hero .enter .kb{flex:none}
+/* cover v8.1: "Yumin?" sits right under "Oh, you mean" on the left grid line */
+.hero{grid-template-rows:auto auto auto 1fr auto}
+.hero .l1{grid-row:1;margin-bottom:clamp(4px,.6vw,10px)}
+.hero .qbox{grid-column:1/13;grid-row:2;align-self:start;justify-self:start}
+.hero .l2{margin-left:-.045em}
+.hero .sugg{grid-column:1/6;grid-row:3;align-self:start}
+.hero .meta{grid-row:1}
+.hero .enter{grid-row:5}
+@media (max-width:820px){.hero .sugg{grid-column:1}.hero .enter{margin-top:64px}}
