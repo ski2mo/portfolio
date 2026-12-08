@@ -44,6 +44,7 @@
   function spy() {
     var k = -1;
     secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= window.innerHeight * 0.35) k = i; });
+    if (k !== -1 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) k = secs.length - 1;
     links.forEach(function (a, i) {
       a.classList.toggle('dim', k !== -1 && i !== k);
       if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');

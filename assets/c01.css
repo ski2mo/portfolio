@@ -1,4 +1,4 @@
-@font-face{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;src:url(fonts/PretendardVariable.woff2) format('woff2-variations'),url(fonts/PretendardVariable.woff2) format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url(fonts/PretendardVariable.woff2) format('woff2-variations'),url(fonts/PretendardVariable.woff2) format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
 /* Concept01 — Oh, you mean Yumin? (zigzag rows, pills, heavy grotesk) */
 :root{
   --ink:#0d0d0d; --mute:#8a8a8a; --soft:#555; --hair:#e4e4e4; --fill:#efefef; --bg:#fff; --pink:#ff00cc;
@@ -550,3 +550,6 @@ a.pill,button.pill,.golinks a,.clist .v a,.lab a,.facts dd a,.hero .enter,.sugg 
 @keyframes dots{0%,100%{opacity:.35}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hero.posting .sugg::before{animation:none}}
 .hero.pre .l1,.hero.pre .l2{visibility:hidden}
+
+/* fix: mobile cover — slogan row spans the single column (qbox 1/13 created stray implicit tracks) */
+@media (max-width:820px){.hero .qbox,.hero .sugg{grid-column:1/-1}.hero .sugg{max-width:560px}}
